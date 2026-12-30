@@ -1,0 +1,17 @@
+{
+  "name": "鐵館 · 12 週減脂與臥推破關 OS",
+  "short_name": "鐵館 OS",
+  "description": "個人 12 週減脂保肌、零 Leg Day 上肢推拉課表、臥推破關追蹤與香港茶餐廳減脂速查 PWA",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#101214",
+  "theme_color": "#D94F1E",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

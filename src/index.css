@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --bg-canvas: #F5F3EE;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #ECE9E1;
+  --bg-chrome: rgba(245, 243, 238, 0.86);
+  --border-hairline: #E2DED5;
+  --border-strong: #CCC6B9;
+
+  --ink-primary: #141518;
+  --ink-secondary: #4E525C;
+  --ink-muted: #6C707A;
+
+  --accent: #D94F1E;
+  --accent-soft: rgba(217, 79, 30, 0.10);
+  --accent-border: rgba(217, 79, 30, 0.28);
+  --accent-ink: #A93810;
+
+  --jade: #157A56;
+  --jade-soft: rgba(21, 122, 86, 0.10);
+  --amber: #B26A00;
+  --amber-soft: rgba(178, 106, 0, 0.11);
+  --crimson: #C6322A;
+  --crimson-soft: rgba(198, 50, 42, 0.10);
+  --steel: #2563EB;
+  --steel-soft: rgba(37, 99, 235, 0.10);
+
+  --shadow-card: 0 1px 2px rgba(20, 21, 24, 0.04), 0 6px 20px rgba(20, 21, 24, 0.04);
+  --shadow-float: 0 8px 28px rgba(20, 21, 24, 0.12), 0 2px 6px rgba(20, 21, 24, 0.06);
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --font-display: "Space Grotesk", "Noto Sans TC", system-ui, sans-serif;
+  --font-sans: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-canvas: #0F1114;
+  --bg-surface: #171A1F;
+  --bg-subtle: #1F232A;
+  --bg-chrome: rgba(15, 17, 20, 0.84);
+  --border-hairline: #272B33;
+  --border-strong: #393F4B;
+
+  --ink-primary: #F3F1EC;
+  --ink-secondary: #B2B7C0;
+  --ink-muted: #848B96;
+
+  --accent: #FF6B35;
+  --accent-soft: rgba(255, 107, 53, 0.14);
+  --accent-border: rgba(255, 107, 53, 0.34);
+  --accent-ink: #FF9066;
+
+  --jade: #28B884;
+  --jade-soft: rgba(40, 184, 132, 0.14);
+  --amber: #F0A634;
+  --amber-soft: rgba(240, 166, 52, 0.14);
+  --crimson: #F25A52;
+  --crimson-soft: rgba(242, 90, 82, 0.14);
+  --steel: #5B9BFF;
+  --steel-soft: rgba(91, 155, 255, 0.14);
+
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.25);
+  --shadow-float: 0 14px 36px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color 220ms var(--ease-out), color 220ms var(--ease-out);
+}
+
+::selection {
+  background-color: var(--accent-soft);
+  color: var(--ink-primary);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
+}
+
+.mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.surface-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: 18px;
+  box-shadow: var(--shadow-card);
+}
+
+.surface-subtle {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  border-radius: 14px;
+}
+
+.pressable {
+  transition: transform 140ms var(--ease-out), background-color 160ms var(--ease-out),
+    border-color 160ms var(--ease-out), color 160ms var(--ease-out), opacity 160ms var(--ease-out);
+}
+
+.pressable:active {
+  transform: scale(0.97);
+}
+
+.pressable:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hover-lift:hover {
+    border-color: var(--border-strong);
+  }
+}
+
+.chrome-glass {
+  background-color: var(--bg-chrome);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+}
+
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  .chrome-glass {
+    background-color: var(--bg-surface);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 120ms !important;
+  }
+  .pressable:active {
+    transform: none;
+  }
+}
+
+.safe-bottom {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
